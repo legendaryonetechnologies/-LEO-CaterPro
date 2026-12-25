@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-terracotta: #c45a3b;
+  --color-terracotta-dark: #a6462b;
+  --color-terracotta-light: #e07a5b;
+  --color-terracotta-soft: #f9ebe6;
+
+  --color-forest: #1b3b2d;
+  --color-forest-mid: #254d3b;
+  --color-forest-light: #356952;
+  --color-forest-soft: #e7f0eb;
+
+  --color-cream: #faf6f0;
+  --color-ivory: #fffdf9;
+  --color-linen: #f2ebe0;
+  --color-sand: #e5dbd0;
+  --color-bark: #231f1b;
+  --color-bark-muted: #665c52;
+
+  --color-ochre: #b7791f;
+  --color-ochre-soft: #fef5e7;
+  --color-sage: #2f6f4e;
+  --color-sage-soft: #e6f4ec;
+  --color-clay-red: #a93226;
+  --color-clay-red-soft: #fbeae8;
+  --color-slate-teal: #2b5f6f;
+  --color-slate-teal-soft: #e6f0f3;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-app: #faf6f0;
+  --bg-surface: #fffdf9;
+  --bg-muted: #f2ebe0;
+  --bg-sidebar: #1b3b2d;
+  --border-subtle: #e5dbd0;
+  --text-primary: #231f1b;
+  --text-secondary: #665c52;
+  --ring-focus: #c45a3b;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-app: #121815;
+  --bg-surface: #1a231e;
+  --bg-muted: #222e27;
+  --bg-sidebar: #0e1612;
+  --border-subtle: #2d3b33;
+  --text-primary: #f4eee4;
+  --text-secondary: #aba297;
+  --ring-focus: #e07a5b;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  margin: 0;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 92, 82, 0.28);
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(244, 238, 228, 0.18);
+}
+
+/* Print styles for proposals, kitchen sheets, POs, invoices & reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Smooth focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--ring-focus);
+  outline-offset: 2px;
+}
